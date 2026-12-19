@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Map Concierge — embabel × MapLibre × Microsoft Foundry</title>
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@6.22.0/dist/maplibre-gl.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="map"></div>
+
+<!-- 左: 入力とプラン -->
+<aside class="panel left">
+  <header class="brand">
+    <div class="logo">MC</div>
+    <div>
+      <h1>Map Concierge</h1>
+      <p class="sub">embabel × MapLibre × Microsoft Foundry</p>
+    </div>
+  </header>
+
+  <form id="ask" class="ask">
+    <textarea id="q" rows="3" placeholder="例: 雨の上野で、子どもと3時間。博物館とパンダが見たい"></textarea>
+    <div class="ask-row">
+      <span id="model" class="model-badge" title="embabel の既定 LLM">…</span>
+      <button id="go" type="submit">プランを作る</button>
+    </div>
+    <div class="presets">
+      <button type="button" class="chip" data-q="雨の上野で、子どもと3時間。博物館とパンダが見たい">☔ 雨の上野 × 子ども</button>
+      <button type="button" class="chip" data-q="浅草で夜デート。スカイツリーの夜景と甘いものを2時間で">🌙 浅草で夜デート</button>
+      <button type="button" class="chip" data-q="根津から谷中あたりを、のんびり2時間。お寺とカフェ巡り">🍵 谷根千のんびり</button>
+    </div>
+  </form>
+
+  <section id="plan" class="plan hidden">
+    <div class="plan-head">
+      <h2 id="plan-title"></h2>
+      <p id="plan-intro"></p>
+      <div class="facts">
+        <span id="fact-weather"></span>
+        <span id="fact-distance"></span>
+        <span id="fact-time"></span>
+      </div>
+    </div>
+    <ol id="stops" class="stops"></ol>
+    <p id="plan-closing" class="closing"></p>
+  </section>
+</aside>
+
+<!-- 右: エージェントの実行過程 -->
+<aside class="panel right">
+  <div class="section-title">
+    <span>GOAP プラン</span>
+    <span id="goal" class="goal">goal: MapPlan</span>
+  </div>
+  <ol id="steps" class="steps"></ol>
+
+  <div class="section-title"><span>イベント</span><span id="clock" class="clock"></span></div>
+  <ul id="log" class="log"></ul>
+
+  <footer id="stats" class="stats hidden"></footer>
+</aside>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

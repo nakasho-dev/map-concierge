@@ -1,0 +1,60 @@
+# ---- 秘密情報 -------------------------------------------------------------
+# Microsoft Foundry の接続設定。API キーが入るのでコミットしない
+# (ひな形の foundry.local.yml.example はコミットする)
+foundry.local.yml
+*.local.yml
+*.local.yaml
+.env
+.env.*
+!.env.example
+
+# ---- ビルド成果物 (Maven / Kotlin) ------------------------------------------
+target/
+!**/src/main/**/target/
+!**/src/test/**/target/
+.mvn/wrapper/maven-wrapper.jar
+build/
+.kotlin/
+
+# ---- IDE --------------------------------------------------------------------
+# IntelliJ IDEA
+.idea/
+*.iml
+*.ipr
+*.iws
+# VS Code
+.vscode/
+# Eclipse / Spring Tools
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings/
+.springBeans
+.sts4-cache
+
+# ---- mock-llm (Node.js) と scripts (Python) ---------------------------------
+node_modules/
+# mock-llm の MOCK_LOG=requests.jsonl で書き出すリクエストログ
+requests.jsonl
+__pycache__/
+*.py[cod]
+.venv/
+
+# ---- ログ -------------------------------------------------------------------
+*.log
+logs/
+
+# ---- 作業用ファイル ----------------------------------------------------------
+# 登壇資料の作業フォルダ (動画入りの .pptx で 1 ファイル 20 MB 超)
+docs/work/
+
+# ---- OS / Office ------------------------------------------------------------
+.DS_Store
+# PowerPoint などで開いている間にできるロックファイル
+~$*
+# LibreOffice のロックファイル
+.~lock.*#
+
+# ---- Claude Code の個人設定 --------------------------------------------------
+.claude/settings.local.json

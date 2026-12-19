@@ -1,0 +1,17 @@
+# Microsoft Foundry の接続情報 (ローカル専用)。
+# このファイルを foundry.local.yml という名前でコピーして値を書き換えると、起動時に読み込まれる。
+# foundry.local.yml には API キーが入るので、共有やコミットはしないこと (.gitignore 済み)。
+# 環境変数 FOUNDRY_BASE_URL などを使う場合は、このファイルは不要。
+foundry:
+  # Foundry ポータルのエンドポイント。末尾は /openai/v1
+  base-url: https://<リソース名>.openai.azure.com/openai/v1
+  # Foundry ポータルの「キー」
+  api-key: <API キー>
+  # デプロイ名
+  deployment: gpt-5-mini
+  # GPT-5 系の考える量。速さ優先なら gpt-5-mini は minimal、GPT-5.1 以降は none
+  reasoning-effort: minimal
+
+# 天気をストーリーに合わせて固定したいときだけ (rain / sunny)
+# demo:
+#   weather-override: rain

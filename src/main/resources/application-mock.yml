@@ -1,0 +1,16 @@
+# オフラインのリハーサル / バックアップ用。
+# mock-llm/server.mjs (OpenAI 互換のモックサーバー) に接続する。Foundry には接続しない。
+foundry:
+  base-url: http://localhost:4010/v1
+  api-key: mock-key
+  deployment: mock-gpt
+  provider-label: "Mock LLM (offline)"
+  reasoning-model: "false"
+  reasoning-effort: ""
+
+demo:
+  weather-override: ${DEMO_WEATHER:rain}
+
+routing:
+  valhalla:
+    enabled: ${DEMO_VALHALLA:false}

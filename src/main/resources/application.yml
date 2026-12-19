@@ -1,0 +1,46 @@
+spring:
+  application:
+    name: map-concierge
+  config:
+    # Foundry の接続情報をローカルのファイルから読む (なければ環境変数だけを使う)
+    import: optional:file:./foundry.local.yml
+  threads:
+    virtual:
+      enabled: true
+
+server:
+  port: ${PORT:8080}
+
+# --- Microsoft Foundry -------------------------------------------------------
+# Foundry の OpenAI v1 互換エンドポイントに接続する。
+#   FOUNDRY_BASE_URL   例: https://<resource>.openai.azure.com/openai/v1
+#   FOUNDRY_API_KEY    Foundry ポータルの「キー」 (または Entra ID のアクセストークン)
+#   FOUNDRY_DEPLOYMENT デプロイ名 (例: gpt-5-mini)
+foundry:
+  base-url: ${FOUNDRY_BASE_URL:}
+  api-key: ${FOUNDRY_API_KEY:}
+  deployment: ${FOUNDRY_DEPLOYMENT:gpt-5-mini}
+  api: ${FOUNDRY_API:chat-completions}
+  # GPT-5 系の考える量。LT では速さ優先 (gpt-5-mini なら minimal, gpt-5.1 以降なら none も可)
+  reasoning-effort: ${FOUNDRY_REASONING_EFFORT:low}
+  # auto: デプロイ名が gpt-5 / o 系なら推論モデルとして扱う (temperature を送らない)
+  reasoning-model: ${FOUNDRY_REASONING_MODEL:auto}
+
+# embabel の既定 LLM = Foundry のデプロイ
+embabel:
+  models:
+    default-llm: ${foundry.deployment}
+
+# --- デモ用 -------------------------------------------------------------------
+demo:
+  # rain / sunny を指定すると天気を固定できる (空なら Open-Meteo の実際の天気)
+  weather-override: ${DEMO_WEATHER:}
+
+routing:
+  valhalla:
+    # 道なりの徒歩ルート (FOSSGIS の公開 Valhalla)。失敗時は直線に自動で切り替わる
+    enabled: ${DEMO_VALHALLA:true}
+
+logging:
+  level:
+    com.example: INFO
